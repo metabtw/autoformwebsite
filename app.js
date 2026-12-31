@@ -21,25 +21,15 @@ const paths = {
 const icon = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>';
 document.querySelectorAll('[data-icon]').forEach(node => node.outerHTML = icon(node.dataset.icon));
 
-const services = [
-  ['Periyodik Bakım','maintenance','wrench','Aracınızın kilometresine uygun filtre, sıvı ve genel bakım kontrolleri.'],
-  ['Motor Arıza Tespiti','diagnostics','diagnosis','Motor uyarılarını ve performans sorunlarını cihazla inceliyoruz.'],
-  ['Fren ve Süspansiyon','brakes','brakes','Fren, amortisör ve ön takım parçalarının kontrolü ve bakımı.'],
-  ['Yağ Değişimi','oil','oil','Motorunuza uygun yağ ve yağ filtresiyle düzenli değişim.'],
-  ['Araç Yazılımı · Stage 1','stage1','chip','Standart donanıma uygun motor yazılımı ve kalibrasyon seçenekleri.'],
-  ['Araç Yazılımı · Stage 2','stage2','zap','Donanım değişikliklerine göre motor yazılımının uyarlanması.']
-];
 const appointment = document.querySelector('#appointment');
 const cards = document.querySelector('#cards');
-for (const [name, photo, glyph, description] of services) {
-  appointment.elements.service.add(new Option(name, name));
-  const card = document.createElement('article');
-  card.className = 'card';
-  card.innerHTML = '<img class="card-img" loading="lazy" alt="" src="assets/' + photo + '.webp"><div class="card-body"><h3>' + icon(glyph) + name + '</h3><p>' + description + '</p><a class="pick" href="#randevu">Randevu al ' + icon('arrow') + '</a></div>';
-  const link = card.querySelector('.pick');
-  link.setAttribute('aria-label', name + ' için randevu al');
-  link.addEventListener('click', () => { appointment.elements.service.value = name; appointment.elements.name.focus({preventScroll:true}); });
-  cards.append(card);
+for (const card of cards.querySelectorAll('.card')) {
+  const service = card.querySelector('h3').textContent.trim();
+  appointment.elements.service.add(new Option(service, service));
+  card.querySelector('.pick').addEventListener('click', () => {
+    appointment.elements.service.value = service;
+    appointment.elements.name.focus({preventScroll:true});
+  });
 }
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');

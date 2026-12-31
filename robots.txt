@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://autoformwebsite.vercel.app/sitemap.xml
